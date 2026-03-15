@@ -1,0 +1,54 @@
+function doPost(e) {
+  try {
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("BOOKINGS");
+    var data = e.parameter;
+    
+    // Default file url
+    var fileUrl = "No Attachment";
+
+    // Handle File Upload (Base64)
+    if (data.fileContent && data.fileName) {
+      // Decode Base64 string
+      var decodedImage = Utilities.base64Decode(data.fileContent);
+      
+      // Create Blob from byte array
+      var blob = Utilities.newBlob(decodedImage, data.mimeType, data.fileName);
+      
+      // Save it to Google Drive in the root folder (You can change to a specific folder ID if you want)
+      var savedFile = DriveApp.createFile(blob);
+      
+      fileUrl = savedFile.getUrl(); // Get the link to the file to save in the sheet
+    }
+    
+    // Prepare the row data
+    var rowData = [
+      data.BookingID || "",
+      data.Date || "",
+      data.Name || "",
+      data.Email || "",
+      data.Phone || "",
+      data.Address || "",
+      data.RoomID || "",
+      data.CheckIn || "",
+      data.CheckOut || "",
+      data.Adults || "",
+      data.Children || "",
+      data.TotalPrice || "",
+      data.PaymentMethod || "",
+      fileUrl,                             // New Column for Screenshot URL (Column N)
+      data.Status || "Pending Confirmation" // Status (Column M)
+    ];
+    
+    // Add row to Google Sheet
+    sheet.appendRow(rowData);
+    
+    return ContentService
+      .createTextOutput(JSON.stringify({ "result": "success" }))
+      .setMimeType(ContentService.MimeType.JSON);
+      
+  } catch (error) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ "result": "error", "error": error.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}

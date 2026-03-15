@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automate Guest House</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Automate Guest House</div>
+        <div class="nav-links">
+            <a href="#" onclick="showView('home')">Home</a>
+            <a href="#about">About</a>
+            <a href="#suites">Room Suites</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#places">Places & Activities</a>
+            <a href="#cafe">Cafe & Restaurant</a>
+        </div>
+    </nav>
+
+    <!-- VIEWS CONTAINER -->
+    <main id="app-content">
+
+        <!-- HOME VIEW -->
+        <section id="view-home" class="view active">
+            <!-- Hero Section -->
+            <header class="hero">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <h1>Experience Luxury Redefined</h1>
+                    <p>Your perfect escape starts here at Automate Guest House. Unwind in elegance.</p>
+                </div>
+                <!-- Search Bar -->
+                <div class="search-bar">
+                    <form id="hero-search-form" onsubmit="handleSearch(event)">
+                        <div class="input-group">
+                            <label>Check In</label>
+                            <input type="date" id="checkin" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Check Out</label>
+                            <input type="date" id="checkout" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Adults</label>
+                            <select id="adults">
+                                <option value="1">1 Adult</option>
+                                <option value="2" selected>2 Adults</option>
+                                <option value="3">3 Adults</option>
+                                <option value="4">4 Adults</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Children</label>
+                            <select id="children">
+                                <option value="0">0 Children</option>
+                                <option value="1">1 Child</option>
+                                <option value="2">2 Children</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-primary">Search Availability</button>
+                    </form>
+                </div>
+            </header>
+
+            <section id="about" class="section">
+                <div class="container section-grid">
+                    <div class="text-content">
+                        <h2>Welcome to Automate Guest House</h2>
+                        <p>Discover a tranquil oasis nestled in the heart of the city. We blend the comforting familiarity of home with world-class automation and services, ensuring an unforgettable stay tailored precisely for you.</p>
+
+                        <h3 class="mt-4" style="color:var(--accent); font-size:1.5rem; margin-bottom:0.5rem;">Innovation by TEAM-13</h3>
+                        <p>This state-of-the-art guest house experience is powered by TEAM-13, featuring the expertise of <strong>Abdullah Malik, Laiba Zafar, and Khadija Awan</strong>. Our team specializes in transforming traditional hospitality into smart, hands-free operations.</p>
+
+                        <h3 class="mt-4" style="color:var(--accent); font-size:1.5rem; margin-bottom:0.5rem;">Bring This Intelligence to Your Business</h3>
+                        <p>You can partner with us to automate your own guest house. Using the power of n8n and Custom Web Development, we digitize your entire workflow, reducing manual errors and increasing efficiency.</p>
+
+                        <h4 class="mt-3" style="color:var(--primary); font-size:1.2rem; margin-bottom:0.5rem;">Our Seamless Automation Workflow:</h4>
+                        <ul style="list-style:none; padding-left:0; line-height:1.8;">
+                            <li><i class="fa-solid fa-check" style="color:var(--accent); margin-right:8px;"></i> <strong>Zero-Touch Bookings:</strong> From the moment a guest selects a room, their data is instantly synced to secure Google Sheets without any manual entry.</li>
+                            <li><i class="fa-solid fa-check" style="color:var(--accent); margin-right:8px;"></i> <strong>Instant Guest Engagement:</strong> Our system triggers automated WhatsApp notifications, sending location pins, check-in instructions, and digital welcome guides the moment a booking is confirmed.</li>
+                            <li><i class="fa-solid fa-check" style="color:var(--accent); margin-right:8px;"></i> <strong>Dynamic Owner Insights:</strong> Owners receive automated daily performance reports, including occupancy rates and revenue summaries, directly via email or WhatsApp.</li>
+                            <li><i class="fa-solid fa-check" style="color:var(--accent); margin-right:8px;"></i> <strong>AI-Powered Assistance:</strong> Integrated chatbots and n8n-driven logic handle 24/7 guest queries, ensuring no customer is ever left waiting.</li>
+                        </ul>
+                    </div>
+                    <div class="image-content">
+                        <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=800&q=80" alt="Lounge">
+                    </div>
+                </div>
+            </section>
+
+            <section id="suites" class="section bg-light">
+                <div class="container">
+                    <h2 class="text-center mb-4">Our Room Suites</h2>
+                    <div class="suites-grid">
+                        <div class="suite-card">
+                            <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=80" alt="Standard Room">
+                            <div class="suite-info">
+                                <h3>Standard Room</h3>
+                                <p>Rs 15,000 / night • Capacity: 2</p>
+                            </div>
+                        </div>
+                        <div class="suite-card">
+                            <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80" alt="Deluxe Suite">
+                            <div class="suite-info">
+                                <h3>Deluxe Suite</h3>
+                                <p>Rs 25,000 / night • Capacity: 3</p>
+                            </div>
+                        </div>
+                        <div class="suite-card">
+                            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80" alt="Executive Suite">
+                            <div class="suite-info">
+                                <h3>Executive Suite</h3>
+                                <p>Rs 40,000 / night • Capacity: 4</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Gallery Section -->
+            <section id="gallery" class="section">
+                <div class="container">
+                    <h2 class="text-center mb-4">Our Gallery</h2>
+                    <div class="gallery-grid">
+                        <div class="gallery-item" alt="Luxury Bedroom"><img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=600&q=80" alt="Luxury Bedroom"></div>
+                        <div class="gallery-item" alt="Modern Washroom"><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=600&q=80" alt="Modern Washroom"></div>
+                        <div class="gallery-item" alt="Cozy Rest Area"><img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=600&q=80" alt="Cozy Rest Area"></div>
+                        <div class="gallery-item" alt="Outside View"><img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=600&q=80" alt="Outside View"></div>
+                        <div class="gallery-item" alt="Grand Entry"><img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=600&q=80" alt="Grand Entry"></div>
+                        <div class="gallery-item" alt="Dining & Cafe"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80" alt="Dining & Cafe"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bottom Search / Action -->
+            <section class="section text-center">
+                <h2>Ready to book your stay?</h2>
+                <button class="btn-primary mt-2" onclick="document.getElementById('hero-search-form').scrollIntoView({behavior:'smooth'})">Check Availability Now</button>
+            </section>
+        </section>
+
+        <!-- SEARCH RESULTS VIEW -->
+        <section id="view-results" class="view">
+            <div class="container mt-4">
+                <button class="btn-outline mb-2" onclick="showView('home')"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                <h2>Available Rooms</h2>
+                <p id="search-criteria-summary" class="text-muted"></p>
+                <div id="results-container" class="results-grid mt-4">
+                    <!-- Dynamic Results Here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- BOOKING FORM VIEW -->
+        <section id="view-booking" class="view">
+            <div class="container mt-4">
+                <button class="btn-outline mb-2" onclick="showView('results')"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                <div class="booking-layout">
+                    <div class="booking-form-container">
+                        <h2>Guest Details</h2>
+                        <form id="checkout-form" onsubmit="submitBooking(event)">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" id="guest-name" required placeholder="John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label>Contact Number</label>
+                                <input type="tel" id="guest-phone" required placeholder="+92 300 1234567">
+                            </div>
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" id="guest-email" required placeholder="john@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label>Address</label>
+                                <textarea id="guest-address" required placeholder="Your full address" rows="3"></textarea>
+                            </div>
+                            
+                            <h3 class="mt-4">Payment Method</h3>
+                            <div class="payment-options">
+                                <label class="radio-card">
+                                    <input type="radio" name="payment_method" value="Bank" onchange="handlePaymentSelection(this.value)" required>
+                                    <div class="card-content">
+                                        <i class="fa-solid fa-building-columns"></i>
+                                        <span>Bank Transfer</span>
+                                    </div>
+                                </label>
+                                <label class="radio-card">
+                                    <input type="radio" name="payment_method" value="JazzCash" onchange="handlePaymentSelection(this.value)">
+                                    <div class="card-content">
+                                        <i class="fa-solid fa-mobile-screen"></i>
+                                        <span>JazzCash</span>
+                                    </div>
+                                </label>
+                                <label class="radio-card">
+                                    <input type="radio" name="payment_method" value="Easypaisa" onchange="handlePaymentSelection(this.value)">
+                                    <div class="card-content">
+                                        <i class="fa-solid fa-money-bill-transfer"></i>
+                                        <span>Easypaisa</span>
+                                    </div>
+                                </label>
+                                <label class="radio-card">
+                                    <input type="radio" name="payment_method" value="Cash on check-in" onchange="handlePaymentSelection(this.value)">
+                                    <div class="card-content">
+                                        <i class="fa-solid fa-wallet"></i>
+                                        <span>Cash at Desk</span>
+                                    </div>
+                                </label>
+                            </div>
+
+                            <!-- Payment Details Box -->
+                            <div id="payment-details-box" class="payment-details-box mt-4" style="display: none;">
+                                <div class="alert-info">
+                                    <strong><i class="fa-solid fa-circle-info"></i> Please send the payment to:</strong>
+                                    <p class="account-number" id="display-act-number">03053102121</p>
+                                    <p class="text-muted" style="font-size:0.85rem">After sending, please attach the screenshot below.</p>
+                                </div>
+                                <div class="form-group mt-3">
+                                    <label>Payment Screenshot <span style="color:red">*</span></label>
+                                    <input type="file" id="payment-screenshot" accept="image/*" class="file-input">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary w-100 mt-4" id="submit-btn">Confirm Booking</button>
+                        </form>
+                    </div>
+
+                    <!-- Booking Summary Sidebar -->
+                    <div class="booking-summary">
+                        <h3>Booking Summary</h3>
+                        <div id="summary-room-details"></div>
+                        <hr>
+                        <div class="summary-row">
+                            <span>Check-in:</span> <strong id="summary-checkin"></strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>Check-out:</span> <strong id="summary-checkout"></strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>Guests:</span> <strong id="summary-guests"></strong>
+                        </div>
+                        <hr>
+                        <div class="summary-total">
+                            <span>Total Price:</span> <strong class="price-pkr" id="summary-total-price">Rs 0</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONFIRMATION VIEW -->
+        <section id="view-confirmation" class="view">
+            <div class="container mt-4 text-center confirmation-box">
+                <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
+                <h2>Booking Confirmed!</h2>
+                <p>Thank you for choosing Automate Guest House. We have saved your booking.</p>
+                <div class="confirmation-details">
+                    <p><strong>Booking ID:</strong> <span id="conf-id"></span></p>
+                    <p><strong>Name:</strong> <span id="conf-name"></span></p>
+                    <p><strong>Room Type:</strong> <span id="conf-room"></span></p>
+                    <p><strong>Status:</strong> <span class="badge badge-success" id="conf-status">Pending Confirmation</span></p>
+                </div>
+                <button class="btn-primary mt-4" onclick="showView('home')">Return Home</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-logo">
+                <h3>Automate Guest House</h3>
+                <p>Luxury redefined with automated perfection. Your ultimate gateway to comfort and elegance.</p>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p><i class="fa-solid fa-location-dot"></i> Islamabad, Pakistan</p>
+                <p><i class="fa-solid fa-envelope"></i> team13aiml@gmail.com</p>
+                <p><i class="fa-solid fa-phone"></i> +92 312 3686099</p>
+                <p><i class="fa-brands fa-whatsapp"></i> +1 (555) 141-2065</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Automate Guest House. Designed & Developed by <strong>Team 13</strong></p>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/15551412065" class="floating-wa" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Chatbot Placeholder (n8n Web Chat Integration) -->
+    <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+    <script type="module">
+        import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+        createChat({
+            webhookUrl: 'https://team13-2.app.n8n.cloud/webhook/0b35f5b4-90d4-4b84-a4c5-1148b130e65d/chat',
+            mode: 'window',
+            initialMessages: [
+                'Hi there! Welcome to Automate Guest House. How can I assist you today?'
+            ]
+        });
+    </script>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
